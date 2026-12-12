@@ -11,6 +11,11 @@
 > paste content elements also as reference and not only as copy. A lot of TYPO3
 > users love these features but don't know that this aren't core features.
 
+> [!WARNING]
+> Version 5 is deprecated and will not get any further updates. Please use
+> [version 6](https://github.com/Kephson/paste_reference/releases/tag/6.0.1)
+> for TYPO3 14.3 LTS.
+
 ## 1 Features
 
 * Copy content elements and paste as reference (also in context menu with right
@@ -68,7 +73,8 @@ Paste reference uses [**semantic versioning**][5], which means, that
 
 #### 4.3.1 Releases
 
-* for TYPO3 v14: [5.0.1](https://github.com/Kephson/paste_reference/releases/tag/5.0.1)
+* for TYPO3 v14.3: [6.0.1](https://github.com/Kephson/paste_reference/releases/tag/6.0.1)
+* for TYPO3 v14 (deprecated): [5.0.2](https://github.com/Kephson/paste_reference/releases/tag/5.0.2)
 * for TYPO3 v13: [4.1.0](https://github.com/Kephson/paste_reference/releases/tag/4.1.0)
 * for TYPO3 v12: [3.0.5](https://github.com/Kephson/paste_reference/releases/tag/3.0.5)
 * for TYPO3 v11: [2.0.5](https://github.com/Kephson/paste_reference/releases/tag/2.0.5)

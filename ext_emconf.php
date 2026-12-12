@@ -9,9 +9,9 @@
 
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Paste reference for content elements',
-    'description' => 'Paste reference instead of copy for content elements',
+    'description' => 'Deprecated: use version 6 for TYPO3 14.3 LTS. Paste reference instead of copy for content elements',
     'category' => 'plugin',
-    'version' => '5.0.1',
+    'version' => '5.0.2',
     'constraints' => [
         'depends' => [
             'typo3' => '14.3.0-14.3.99',
@@ -28,7 +28,7 @@ $EM_CONF[$_EXTKEY] = [
             'EHAERER\\PasteReference\\' => 'Classes'
         ],
     ],
-    'state' => 'stable',
+    'state' => 'obsolete',
     'clearCacheOnLoad' => true,
     'author' => 'Ephraim Härer, David Bruchmann',
     'author_email' => 'mail@ephra.im, david.bruchmann@gmail.com',

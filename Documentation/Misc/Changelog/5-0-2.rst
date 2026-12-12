@@ -1,0 +1,29 @@
+5.0.2 - December 12, 2026
+=========================
+
+.. include:: ../../Includes.txt
+
+.. only:: html
+
+.. contents::
+        :local:
+        :depth: 3
+
+
+Important changes
+-----------------
+
+**Version 5 is deprecated.** Please use version 6 for TYPO3 14.3 LTS. Version 6
+contains the redesigned backend JavaScript and receives all further bugfixes,
+e.g. for the sorting of references pasted at the top of an EXT:container
+column (#108). Version 5 will not get any further updates.
+
+This release only marks version 5 as deprecated (``state`` ``obsolete`` in
+``ext_emconf.php`` and a hint in the description), there are no functional
+changes.
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+- Deprecated: use version 6 for TYPO3 14.3 LTS

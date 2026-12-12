@@ -80,10 +80,6 @@ Paste reference uses [**semantic versioning**][5], which means, that
 * for TYPO3 v11: [2.0.5](https://github.com/Kephson/paste_reference/releases/tag/2.0.5)
 * for TYPO3 v10: [1.0.3](https://github.com/Kephson/paste_reference/releases/tag/1.0.3)
 
-To get the most recent development for the branch 4, consider installing the
-branch instead of the release. The branch
-[v4-dev](https://github.com/Kephson/paste_reference/tree/v4-dev) includes unreleased bug-fixes.
-
 #### 4.3.2 Branches
 
 The following branches are of interest:

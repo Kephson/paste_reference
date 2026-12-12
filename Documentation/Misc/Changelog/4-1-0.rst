@@ -1,5 +1,5 @@
-4.1.0 - November 10, 2026
-=========================
+4.1.0 - unreleased
+==================
 
 .. include:: ../../Includes.txt
 
@@ -25,6 +25,16 @@ Fully redesigned the backend JavaScript with the help of Claude Code. Now it's m
 Pasting a reference no longer uses a DataHandler hook. A reference is now a
 regular new ``shortcut`` content element created through a datamap.
 
+Because of this, hooks for ``processCmdmap`` (for example
+``processCmdmap_preProcess`` or ``processCmdmap_postProcess`` in
+``$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass']``)
+are no longer called when a reference is pasted. Custom logic reacting on a
+pasted reference, e.g. preventing a reference to another reference, has to be
+moved to a ``processDatamap`` hook (for example
+``processDatamap_preProcessFieldArray`` or ``processDatamap_afterDatabaseOperations``)
+checking for new ``tt_content`` records with ``CType`` ``shortcut``. Pasting a
+copy still uses the command map.
+
 The page module integration was rewritten as an additive toolbar
 (``<paste-reference-toolbar>``). The core paste button in copy mode is hidden
 by CSS and replaced by a button offering "Paste copy" and "Paste reference".
@@ -39,6 +49,8 @@ Breaking changes
 
 - The classes named above have been removed.
 - ``reference=1`` request parameter for ``tce_db`` is not evaluated anymore.
+- ``processCmdmap`` hooks are not called anymore when a reference is pasted,
+  see above.
 - Removed ``TtContentRepository::cleanupWorkspacesAfterFinalizing()``,
   ``TtContentRepository::getPidFromUid()`` and
   ``TtContentRepository::getConnection()``.

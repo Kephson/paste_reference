@@ -1,0 +1,29 @@
+6.0.2 - unreleased
+==================
+
+.. include:: ../../Includes.txt
+
+.. only:: html
+
+.. contents::
+        :local:
+        :depth: 3
+
+
+Important changes
+-----------------
+
+A reference pasted at the top of an EXT:container column was sorted at the top
+of the whole page instead of inside the container. This broke the sorting
+check of EXT:container (``container:sorting``) and "Translate -> Copy" moved
+the container to the top of the translated page. The paste toolbar now uses
+the same negative target as the "new content element" button of EXT:container.
+Existing references with a wrong sorting can be checked with
+``vendor/bin/typo3 container:sorting <pageUid>`` and fixed with
+``vendor/bin/typo3 container:sorting <pageUid> --apply``.
+
+All Changes
+-----------
+This is a list of all changes in this release: ::
+
+- [BUGFIX] correct sorting of references pasted at the top of an EXT:container column (#108)

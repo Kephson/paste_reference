@@ -26,6 +26,7 @@ final class ReferenceDatamapTest extends FunctionalTestCase
     private const CONTENT_SECOND = 2;
     private const CONTENT_CONTAINER = 3;
     private const CONTENT_ALL_LANGUAGES = 4;
+    private const CONTENT_CONTAINER_CHILD = 5;
 
     protected array $testExtensionsToLoad = [
         'ehaerer/paste-reference',
@@ -248,16 +249,84 @@ final class ReferenceDatamapTest extends FunctionalTestCase
         self::assertSame([], json_decode((string)$response->getBody(), true));
     }
 
+    /**
+     * At the top of a container column the JavaScript sends the target of the "new content element"
+     * button of EXT:container: the negative container uid for the first column.
+     *
+     * @see https://github.com/Kephson/paste_reference/issues/108
+     */
     #[Test]
-    public function referenceIsCreatedInContainer(): void
+    public function referenceIsCreatedAtTopOfFirstContainerColumn(): void
     {
-        $record = $this->getCreatedRecord($this->createReference(self::PAGE_DEFAULT, [
+        $record = $this->getCreatedRecord($this->createReference(-self::CONTENT_CONTAINER, [
             'colPos' => 101,
             'tx_container_parent' => self::CONTENT_CONTAINER,
         ]));
 
+        self::assertSame(self::PAGE_DEFAULT, (int)$record['pid']);
         self::assertSame(101, (int)$record['colPos']);
         self::assertSame(self::CONTENT_CONTAINER, (int)$record['tx_container_parent']);
+        self::assertGreaterThan($this->getSorting(self::CONTENT_CONTAINER), (int)$record['sorting']);
+        self::assertLessThan($this->getSorting(self::CONTENT_ALL_LANGUAGES), (int)$record['sorting']);
+    }
+
+    /**
+     * For a following column the target is the last child of the previous column.
+     *
+     * @see https://github.com/Kephson/paste_reference/issues/108
+     */
+    #[Test]
+    public function referenceIsCreatedAtTopOfSecondContainerColumn(): void
+    {
+        $this->get(ConnectionPool::class)->getConnectionForTable('tt_content')->insert('tt_content', [
+            'uid' => self::CONTENT_CONTAINER_CHILD,
+            'pid' => self::PAGE_DEFAULT,
+            'CType' => 'text',
+            'header' => 'Child',
+            'colPos' => 101,
+            'tx_container_parent' => self::CONTENT_CONTAINER,
+            'sorting' => 896,
+        ]);
+
+        $record = $this->getCreatedRecord($this->createReference(-self::CONTENT_CONTAINER_CHILD, [
+            'colPos' => 102,
+            'tx_container_parent' => self::CONTENT_CONTAINER,
+        ]));
+
+        self::assertSame(102, (int)$record['colPos']);
+        self::assertSame(self::CONTENT_CONTAINER, (int)$record['tx_container_parent']);
+        self::assertGreaterThan($this->getSorting(self::CONTENT_CONTAINER_CHILD), (int)$record['sorting']);
+        self::assertLessThan($this->getSorting(self::CONTENT_ALL_LANGUAGES), (int)$record['sorting']);
+    }
+
+    /**
+     * Pasting a copy uses the same target as a reference.
+     */
+    #[Test]
+    public function copyIsCreatedAtTopOfContainerColumn(): void
+    {
+        $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+        $dataHandler->start([], ['tt_content' => [self::CONTENT_FIRST => ['copy' => [
+            'action' => 'paste',
+            'target' => -self::CONTENT_CONTAINER,
+            'update' => ['colPos' => 101, 'tx_container_parent' => self::CONTENT_CONTAINER],
+        ]]]]);
+        $dataHandler->process_cmdmap();
+
+        self::assertSame([], $dataHandler->errorLog);
+        $uid = (int)($dataHandler->copyMappingArray_merged['tt_content'][self::CONTENT_FIRST] ?? 0);
+        self::assertGreaterThan(0, $uid);
+        $queryBuilder = $this->get(ConnectionPool::class)->getQueryBuilderForTable('tt_content');
+        // copies of tt_content are hidden (hideAtCopy)
+        $queryBuilder->getRestrictions()->removeAll();
+        $record = $queryBuilder->select('*')->from('tt_content')
+            ->where($queryBuilder->expr()->eq('uid', $uid))
+            ->executeQuery()->fetchAssociative();
+        self::assertIsArray($record);
+        self::assertSame(101, (int)$record['colPos']);
+        self::assertSame(self::CONTENT_CONTAINER, (int)$record['tx_container_parent']);
+        self::assertGreaterThan($this->getSorting(self::CONTENT_CONTAINER), (int)$record['sorting']);
+        self::assertLessThan($this->getSorting(self::CONTENT_ALL_LANGUAGES), (int)$record['sorting']);
     }
 
     #[Test]

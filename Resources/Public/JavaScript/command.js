@@ -5,7 +5,7 @@ const HEADER_MAX_LENGTH = 255;
 
 /**
  * @typedef {Object} PasteTarget
- * @property {number} target positive page uid (start of the column) or negative content uid (after this element)
+ * @property {number} target positive page uid (start of a page column) or negative content uid (after this element, also used at the start of an EXT:container column)
  * @property {number} colPos
  * @property {number} language
  * @property {number} [containerParent] uid of the EXT:container parent, if any

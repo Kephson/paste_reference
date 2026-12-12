@@ -7,23 +7,9 @@ import { SeverityEnum } from '@typo3/backend/enum/severity.js';
 import labels from '@ehaerer/paste-reference/labels.js';
 import { pasteAsCopy, pasteAsReference } from '@ehaerer/paste-reference/command.js';
 import { fetchRecordInfo, pickRecord } from '@ehaerer/paste-reference/record-picker.js';
+import { isPasteInto, readPasteTarget } from '@ehaerer/paste-reference/paste-target.js';
 
-/**
- * Reads the paste target from the same data attributes the core paste module uses.
- *
- * @param {HTMLElement} element
- * @returns {import('@ehaerer/paste-reference/command.js').PasteTarget}
- */
-export function readPasteTarget(element) {
-  const contentElement = element.closest('.t3js-page-ce');
-  const uid = contentElement?.dataset.uid;
-  return {
-    target: uid !== undefined ? -parseInt(uid, 10) : parseInt(contentElement?.dataset.page ?? '0', 10),
-    colPos: parseInt(element.closest('[data-colpos]')?.dataset.colpos ?? '0', 10),
-    language: parseInt(element.closest('[data-language-uid]')?.dataset.languageUid ?? '0', 10),
-    containerParent: parseInt(element.closest('[data-tx-container-parent]')?.dataset.txContainerParent ?? '0', 10),
-  };
-}
+export { readPasteTarget };
 
 /**
  * Additive toolbar next to the "new content element" button of the page module.
@@ -46,9 +32,8 @@ export class PasteReferenceToolbar extends LitElement {
   }
 
   render() {
-    const context = readPasteTarget(this);
     const showPaste = this.hasClipboardCopy;
-    const pasteTitle = labels.get(context.target > 0 ? 'tx_paste_reference_js.pasteinto' : 'tx_paste_reference_js.pasteafter');
+    const pasteTitle = labels.get(isPasteInto(this) ? 'tx_paste_reference_js.pasteinto' : 'tx_paste_reference_js.pasteafter');
     const pickTitle = labels.get('tx_paste_reference_js.copyfrompage');
     return html`
       ${showPaste ? html`

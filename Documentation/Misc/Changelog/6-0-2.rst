@@ -1,5 +1,5 @@
-6.0.2 - unreleased
-==================
+6.0.2 - December 14, 2026
+=========================
 
 .. include:: ../../Includes.txt
 
@@ -27,3 +27,4 @@ All Changes
 This is a list of all changes in this release: ::
 
 - [BUGFIX] correct sorting of references pasted at the top of an EXT:container column (#108)
+- [FEATURE] Create Acceptance tests (#97)

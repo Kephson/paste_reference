@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace EHAERER\PasteReference\Tests\Unit;
+namespace EHAERER\PasteReference\Tests\Functional;
 
 /***************************************************************
  *  Copyright notice

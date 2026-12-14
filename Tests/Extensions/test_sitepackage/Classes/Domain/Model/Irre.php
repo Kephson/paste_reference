@@ -48,7 +48,7 @@ class Irre extends AbstractEntity
      */
     public function getChildRecords(): ObjectStorage
     {
-        return $this->childRecords; // ?? new ObjectStorage();
+        return $this->childRecords ?? new ObjectStorage();
     }
 
     /**
@@ -61,11 +61,13 @@ class Irre extends AbstractEntity
 
     public function addChildRecord(Irre $childRecord): void
     {
+        $this->childRecords ??= new ObjectStorage();
         $this->childRecords->attach($childRecord);
     }
 
     public function removeChildRecord(Irre $childRecord): void
     {
+        $this->childRecords ??= new ObjectStorage();
         $this->childRecords->detach($childRecord);
     }
 }

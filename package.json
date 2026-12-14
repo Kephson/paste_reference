@@ -10,7 +10,6 @@
     "validate:workflow": "node Tests/Integration/ContainerWorkflowValidator.js"
   },
   "devDependencies": {
-    "@vitest/ui": "^4.1.10",
     "jsdom": "^23.0.0",
     "vitest": "^0.34.6"
   },

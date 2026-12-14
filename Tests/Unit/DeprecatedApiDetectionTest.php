@@ -23,7 +23,6 @@ namespace EHAERER\PasteReference\Tests\Unit;
  ***************************************************************/
 
 use PHPUnit\Framework\Attributes\Test;
-use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 /**
@@ -45,6 +44,9 @@ final class DeprecatedApiDetectionTest extends UnitTestCase
         $violations = [];
         foreach ($extensionFiles as $file) {
             $content = file_get_contents($file);
+            if ($content === false) {
+                continue;
+            }
             foreach ($deprecatedPatterns as $pattern) {
                 if (preg_match($pattern, $content)) {
                     $violations[] = "Deprecated pattern found in {$file}: {$pattern}";
@@ -102,6 +104,9 @@ final class DeprecatedApiDetectionTest extends UnitTestCase
         $violations = [];
         foreach ($extensionFiles as $file) {
             $content = file_get_contents($file);
+            if ($content === false) {
+                continue;
+            }
             foreach ($deprecatedMethods as $method) {
                 if (str_contains($content, $method)) {
                     $violations[] = "Deprecated method {$method} found in {$file}";
@@ -124,6 +129,9 @@ final class DeprecatedApiDetectionTest extends UnitTestCase
         $violations = [];
         foreach ($extensionFiles as $file) {
             $content = file_get_contents($file);
+            if ($content === false) {
+                continue;
+            }
             foreach ($incompatibleNamespaces as $namespace) {
                 if (str_contains($content, $namespace)) {
                     $violations[] = "Potentially incompatible namespace {$namespace} found in {$file}";
@@ -147,6 +155,9 @@ final class DeprecatedApiDetectionTest extends UnitTestCase
         $violations = [];
         foreach ($extensionFiles as $file) {
             $content = file_get_contents($file);
+            if ($content === false) {
+                continue;
+            }
             foreach ($removedConstants as $constant) {
                 if (str_contains($content, $constant)) {
                     $violations[] = "Removed constant {$constant} found in {$file}";

@@ -61,6 +61,9 @@ echo "\n3. Validating test class structure...\n";
 foreach ($phpFiles as $file) {
     if (file_exists($file)) {
         $content = file_get_contents($file);
+        if ($content === false) {
+            continue;
+        }
 
         // Check for required elements
         $checks = [
@@ -93,6 +96,9 @@ $apiPatterns = [
 foreach ($phpFiles as $file) {
     if (file_exists($file)) {
         $content = file_get_contents($file);
+        if ($content === false) {
+            continue;
+        }
 
         foreach ($apiPatterns as $apiName => $pattern) {
             if (preg_match($pattern, $content)) {
@@ -124,7 +130,7 @@ if (file_exists('Tests/phpunit.xml')) {
 // Check test fixtures
 echo "\n6. Validating test fixtures...\n";
 if (file_exists('Tests/Fixtures/tt_content.csv')) {
-    $csvContent = file_get_contents('Tests/Fixtures/tt_content.csv');
+    $csvContent = (string)file_get_contents('Tests/Fixtures/tt_content.csv');
     $lines = explode("\n", trim($csvContent));
 
     if (count($lines) >= 2) {
